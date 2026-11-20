@@ -43,6 +43,32 @@ export const manualNotice: ManualNoticeConfig = {
   badgeLabel: "",
   events: [
     {
+      badgeLabel: "Season only",
+      bossDisplayName: "Goons",
+      changedAt: "2026-11-20",
+      highlights: [
+        "Knight, Big Pipe and Birdeye now spawn 100% on Customs, Woods, Lighthouse and Shoreline in Season, up from 20%.",
+        "BSG says the Rogue commanders are fighting Black Division and wearing captured gear. Killing the Goons may give a chance at classified materials.",
+        "Black Division has spawned 100% in Season on Woods, Shoreline, Streets and Ground Zero 21+ since 12 November.",
+        "PvP (20%) and PvE (25-30%) Goons chances are unchanged.",
+        "End date is not announced.",
+      ],
+      id: "season-goons-black-division-event",
+      linkLabel: "BSG post",
+      linkUrl: "https://t.me/escapefromtarkovEN/7005",
+      mapRows: [
+        { locations: "Stronghold", mapName: "Customs", value: "100%" },
+        { locations: "Northwest Scav Bunker", mapName: "Woods", value: "100%" },
+        { locations: "Chalet", mapName: "Lighthouse", value: "100%" },
+        { locations: "Weather Station", mapName: "Shoreline", value: "100%" },
+      ],
+      modes: ["Season"],
+      statusLine: "Live since 20 November.",
+      summary:
+        "A new Season event is live: the Goons now spawn 100% on all four of their maps while fighting Black Division.",
+      title: "Goons event in Season",
+    },
+    {
       badgeLabel: "PvE and Season",
       bossDisplayName: "Infected",
       changedAt: "2026-10-29",
