@@ -131,6 +131,32 @@ describe("spawn data cache synchronization", () => {
     expect(data["pvp-season"][0].bosses[0].spawnChance).toBe(0.4);
   });
 
+  test("closed Halloween event maps are hidden in every mode", async () => {
+    globalThis.fetch = (async () => {
+      const payload = mapsPayload(0.4);
+      Object.assign(payload.data.maps, {
+        "infected-lab": {
+          id: "6a8dd0941fc6ba7a9505908f",
+          normalizedName: "infected-lab",
+          bosses: [],
+        },
+        "infected-factory": {
+          id: "6a8dd1325e15a5ea2e010820",
+          normalizedName: "infected-factory",
+          bosses: [],
+        },
+      });
+      return Response.json(payload);
+    }) as typeof fetch;
+
+    const result = await fetchAllSpawnData({ forceRefresh: true });
+
+    for (const mode of ["regular", "pve", "pvp-season"] as const) {
+      expect(result[mode].some((map) => map.name?.startsWith("Infected "))).toBe(false);
+      expect(result[mode].some((map) => map.name === "Customs")).toBe(true);
+    }
+  });
+
   test("maps retain validated coordinates and record IDs separately in each mode", async () => {
     globalThis.fetch = (async (input: RequestInfo | URL) => {
       const payload = mapsPayload(0.4);

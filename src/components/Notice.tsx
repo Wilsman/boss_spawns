@@ -85,6 +85,7 @@ export function Notice() {
                             "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-6",
                         )
                       : "flex h-full flex-col rounded-md border border-white/[0.09] bg-[#0d0d0e] px-3 py-3",
+                    event.badgeLabel === "Ended" && "opacity-60 grayscale",
                   )}
                 >
                 <div className="min-w-0">

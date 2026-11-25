@@ -13,7 +13,7 @@ const HEADER_BOSS_MODELS = BOSS_MODELS.filter(boss => {
 });
 // Halloween 2026 infected event: show only the infected walkers. Set to false
 // when the event ends to bring the boss carousel back.
-const INFECTED_EVENT_HEADER = true;
+const INFECTED_EVENT_HEADER = false;
 const HEADER_MODELS = INFECTED_EVENT_HEADER ? INFECTED_MODELS : HEADER_BOSS_MODELS;
 const NOUN = INFECTED_EVENT_HEADER ? "infected" : "boss";
 

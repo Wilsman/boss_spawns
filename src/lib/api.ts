@@ -180,6 +180,30 @@ const PVE_HIDDEN_MAP_IDS = new Set([
   "the-lab-dark",
 ]);
 
+// Patch 1.3.5.0 closed the Halloween event view on 2026-11-24. The upstream
+// payload still lists these event-only maps, so hide them in every mode.
+const INACTIVE_EVENT_MAP_IDS = new Set([
+  "6a8dd0941fc6ba7a9505908f",
+  "6a8dd1325e15a5ea2e010820",
+  "infected-lab",
+  "infected-factory",
+]);
+const INACTIVE_EVENT_MAP_NAMES = new Set(["infected lab", "infected factory"]);
+
+function filterInactiveEventMaps(maps: SpawnData[]): SpawnData[] {
+  return maps.filter((map) => {
+    const candidates = [map.id, map.normalizedName, map.nameId]
+      .filter((value): value is string => typeof value === "string")
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean);
+
+    return (
+      !candidates.some((value) => INACTIVE_EVENT_MAP_IDS.has(value)) &&
+      !INACTIVE_EVENT_MAP_NAMES.has(map.name?.trim().toLowerCase() ?? "")
+    );
+  });
+}
+
 export function isPveHiddenMap(map?: {
   id?: string;
   normalizedName?: string | null;
@@ -837,11 +861,13 @@ export function applyLocalData(currentData: SpawnData[], mode: GameMode): SpawnD
     });
   }
 
+  const activeData = filterInactiveEventMaps(mergedData);
+
   if (mode === "pve") {
-    return filterPveMaps(mergedData);
+    return filterPveMaps(activeData);
   }
 
-  return mergedData;
+  return activeData;
 }
 
 let inFlightSpawnFetch: Promise<SpawnApiData> | null = null;
