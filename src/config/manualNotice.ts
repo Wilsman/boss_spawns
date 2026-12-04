@@ -61,16 +61,6 @@ export const manualNotice: ManualNoticeConfig = {
         "The Season finale event is live: every boss spawns 100% and cultists 50% until the mode closes.",
       title: "Season finale event",
     },
-    {
-      badgeLabel: "Ended",
-      changedAt: "2026-11-24",
-      id: "halloween-infected-event",
-      linkLabel: "View removals in Changes",
-      linkUrl: "/changes?search=infected",
-      summary:
-        "The Halloween event ended with patch 1.3.5.0 on 24 November. Infected Screamers no longer spawn on regular maps, Tagilla and Partisan have returned, and the Infected Lab and Infected Factory event maps are closed.",
-      title: "Halloween event",
-    },
   ],
   title: "Recent updates",
 };
