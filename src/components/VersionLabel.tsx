@@ -1,5 +1,6 @@
 import { Coffee } from "lucide-react";
 import { LeagueRankCountdown } from "./LeagueRankCountdown";
+import { SeasonEndCountdown } from "./SeasonEndCountdown";
 import { VersionTag } from "./VersionTag";
 
 export function VersionLabel() {
@@ -24,7 +25,10 @@ export function VersionLabel() {
               />
             </a>
           </div>
-          <div className="order-2 justify-self-end sm:justify-self-center"><LeagueRankCountdown /></div>
+          <div className="order-2 flex items-center justify-self-end sm:justify-self-center">
+            <LeagueRankCountdown />
+            <SeasonEndCountdown />
+          </div>
           {/* Changelog and support link - far right */}
           <div className="order-3 col-span-2 flex items-center justify-self-end gap-3 sm:col-span-1">
             <VersionTag />

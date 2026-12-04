@@ -40,7 +40,7 @@ export function Notice() {
   return (
     <section
       className={cn(
-        "mt-3 w-full px-1 py-1",
+        "mt-3 w-full rounded-lg border border-blue-400/15 bg-blue-500/[0.04] px-4 py-3",
         "opacity-0 transition-opacity duration-200 ease-out",
         isVisible && "opacity-100",
       )}
