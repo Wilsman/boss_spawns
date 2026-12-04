@@ -46,10 +46,10 @@ export const manualNotice: ManualNoticeConfig = {
       badgeLabel: "Season only",
       changedAt: "2026-12-04",
       endsAt: "2026-12-07T12:00:00Z",
-      endsNote: "Ends 7 December, 15:00 MSK. The Season mode closes at the same time.",
+      endsNote: "Ends 7 December, 15:00 MSK, when Season 1 ends.",
       highlights: [
         "Bosses spawn 100% in Season, cultists 50%.",
-        "The event ends on 7 December at 15:00 MSK, and the PvP Season mode is switched off with it.",
+        "The event ends with Season 1 on 7 December at 15:00 MSK. Season 2 starts later in December.",
         "PvP and PvE spawn chances are unchanged.",
       ],
       id: "season-finale-event",
@@ -58,7 +58,7 @@ export const manualNotice: ManualNoticeConfig = {
       modes: ["Season"],
       statusLine: "Live until 7 December.",
       summary:
-        "The Season finale event is live: every boss spawns 100% and cultists 50% until the mode closes.",
+        "The Season 1 finale event is live: every boss spawns 100% and cultists 50% until the season ends.",
       title: "Season finale event",
     },
   ],
