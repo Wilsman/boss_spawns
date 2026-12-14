@@ -10,6 +10,7 @@ import {
 import { mergeSpawnLocations } from "@/lib/spawn-location-utils";
 import { BossDetailsPanel } from "@/components/BossDetailsPanel";
 import { buildBossComparisons } from "@/lib/compare";
+import { ACTIVE_GAME_MODES, SEASON_ACTIVE, SEASON_INACTIVE_LABEL } from "@/config/season";
 import { getMapMeta } from "@/lib/map-meta";
 import {
   HoverCard,
@@ -178,7 +179,7 @@ export function ModernTable({ data, mode, filters, catalog = {}, onOpenMap }: Da
 
     if (mode === "compare") {
       const compareData = normalizedData as CompareData;
-      processedData = buildBossComparisons(compareData).map((row) => ({
+      processedData = buildBossComparisons(compareData, ACTIVE_GAME_MODES).map((row) => ({
         map: row.map,
         boss: row.boss,
         spawnChance: 0,
@@ -297,7 +298,9 @@ export function ModernTable({ data, mode, filters, catalog = {}, onOpenMap }: Da
     return (
       <div className="text-center text-gray-500 py-8">
         {mode === "compare"
-          ? "No differences found between PVP, PVE, and Season modes."
+          ? SEASON_ACTIVE
+            ? "No differences found between PVP, PVE, and Season modes."
+            : "No differences found between PVP and PVE modes."
           : `No results found for "${filters.search}".`}
       </div>
     );
@@ -355,9 +358,15 @@ export function ModernTable({ data, mode, filters, catalog = {}, onOpenMap }: Da
                       <div className="col-span-3 text-center text-green-300">
                         <SortLabel label="PvE" columnKey="pve" />
                       </div>
-                      <div className="col-span-3 text-center text-violet-300">
-                        <SortLabel label="Season" columnKey="season" />
-                      </div>
+                      {SEASON_ACTIVE ? (
+                        <div className="col-span-3 text-center text-violet-300">
+                          <SortLabel label="Season" columnKey="season" />
+                        </div>
+                      ) : (
+                        <div className="col-span-3 text-center normal-case text-gray-500 opacity-50" title={SEASON_INACTIVE_LABEL}>
+                          Season
+                        </div>
+                      )}
                     </>
                   ) : (
                     <>
@@ -447,9 +456,9 @@ export function ModernTable({ data, mode, filters, catalog = {}, onOpenMap }: Da
                             key: "season",
                             label: "Season",
                             value: getComparisonRate(row, "pvp-season"),
-                            track: "bg-violet-900/20",
+                            track: SEASON_ACTIVE ? "bg-violet-900/20" : "bg-white/[0.03]",
                             fill: "bg-violet-500/40",
-                            text: "text-violet-300",
+                            text: SEASON_ACTIVE ? "text-violet-300" : "text-gray-600",
                           },
                         ];
                         return (

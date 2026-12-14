@@ -22,6 +22,7 @@ import { PatchToast } from "@/components/patch-toast";
 import type { DataMode, GameMode, MobCatalog, GoonReport } from "@/types";
 import { BossEventConfig } from "@/types/bossEvents";
 import bossEvents from "@/config/bossEvents";
+import { DEFAULT_GAME_MODE, SEASON_ACTIVE } from "@/config/season";
 import { About, Privacy } from "@/pages";
 import { lazy, Suspense } from "react";
 import { useChangeMonitor } from "@/hooks/useChangeMonitor";
@@ -73,20 +74,26 @@ function MainApp() {
     }
   }, [searchParams, location.pathname, navigate]);
 
+  // Between seasons, send old /season links to PvP and keep their filters.
+  useEffect(() => {
+    if (SEASON_ACTIVE || !/^\/season\/?$/i.test(location.pathname)) return;
+    navigate(`/pvp${location.search}`, { replace: true });
+  }, [location.pathname, location.search, navigate]);
+
   // Derived mode from path or search params (fallback)
   const mode = useMemo<DataMode>(() => {
     const path = location.pathname.toLowerCase().replace(/^\/+/, "");
     if (path === "pve" || path === "compare" || path === "changes") return path;
-    if (path === "season") return "pvp-season";
+    if (path === "season") return DEFAULT_GAME_MODE;
     if (path === "pvp") return "regular";
     const legacyMode = searchParams.get("mode")?.toLowerCase();
     if (legacyMode === "pve" || legacyMode === "compare" || legacyMode === "changes") {
       return legacyMode;
     }
     if (legacyMode === "season" || legacyMode === "pvp-season") {
-      return "pvp-season";
+      return DEFAULT_GAME_MODE;
     }
-    return "pvp-season";
+    return DEFAULT_GAME_MODE;
   }, [searchParams, location.pathname]);
 
   const mapFilter = searchParams.get("map") ?? "";
@@ -715,7 +722,7 @@ function MainApp() {
                 ? [
                     ...(regularData || []),
                     ...(pveData || []),
-                    ...(seasonData || []),
+                    ...((SEASON_ACTIVE && seasonData) || []),
                   ]
                 : mode === "regular"
                 ? regularData

@@ -61,6 +61,15 @@ describe("three-mode boss comparison", () => {
     });
   });
 
+  test("ignores modes that are not compared", () => {
+    const same = modeData([{ map: "Customs", boss: "Reshala", chance: 0.3 }]);
+    const season = modeData([{ map: "Customs", boss: "Reshala", chance: 1 }]);
+
+    expect(
+      buildBossComparisons(comparisonData(same, same, season), ["regular", "pve"])
+    ).toEqual([]);
+  });
+
   test("omits PvE-only BEAR and USEC rows", () => {
     const rows = buildBossComparisons(comparisonData(
       [],

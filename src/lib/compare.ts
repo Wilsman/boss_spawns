@@ -12,11 +12,12 @@ export interface BossComparison {
 }
 
 export function buildBossComparisons(
-  data: Record<GameMode, SpawnData[]>
+  data: Record<GameMode, SpawnData[]>,
+  modes: GameMode[] = COMPARISON_MODES
 ): BossComparison[] {
   const rows = new Map<string, BossComparison>();
 
-  for (const mode of COMPARISON_MODES) {
+  for (const mode of modes) {
     for (const map of data[mode]) {
       for (const encounter of map.bosses ?? []) {
         const boss = getCanonicalBossName(
@@ -50,7 +51,7 @@ export function buildBossComparisons(
   }
 
   return Array.from(rows.values()).filter((row) => {
-    const rates = COMPARISON_MODES.map((mode) => row.rates[mode]);
+    const rates = modes.map((mode) => row.rates[mode]);
     return new Set(rates).size > 1;
   });
 }

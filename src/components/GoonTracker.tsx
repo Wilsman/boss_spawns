@@ -1,4 +1,5 @@
 import type { GameMode, GoonReport, SpawnData } from "@/types";
+import { SEASON_ACTIVE, SEASON_INACTIVE_LABEL } from "@/config/season";
 
 const MAP_NAMES: Record<string, string> = {
   "55f2d3fd4bdc2d5f408b4567": "Factory",
@@ -142,6 +143,14 @@ export function GoonTracker({
       </div>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {modes.map((mode, index) => {
+          if (mode === "pvp-season" && !SEASON_ACTIVE) {
+            return (
+              <div key={mode} title={SEASON_INACTIVE_LABEL} className="min-w-0 cursor-not-allowed rounded border border-transparent bg-white/[0.02] px-2 py-1.5 opacity-50">
+                <div className="text-[10px] font-medium text-zinc-500">{modeLabel(mode)}</div>
+                <div className="truncate text-xs text-zinc-500">Season ended</div>
+              </div>
+            );
+          }
           const report = reports?.[mode]?.[0];
           return (
             <div key={mode} tabIndex={0} className="group relative min-w-0 cursor-help rounded border border-transparent bg-white/[0.02] px-2 py-1.5 outline-none transition-colors hover:border-amber-300/25 focus:border-amber-300/35">

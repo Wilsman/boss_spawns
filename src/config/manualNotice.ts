@@ -41,26 +41,6 @@ export interface ManualNoticeConfig {
 
 export const manualNotice: ManualNoticeConfig = {
   badgeLabel: "",
-  events: [
-    {
-      badgeLabel: "Season only",
-      changedAt: "2026-12-04",
-      endsAt: "2026-12-07T12:00:00Z",
-      endsNote: "Ends 7 December, 15:00 MSK, when Season 1 ends.",
-      highlights: [
-        "Bosses spawn 100% in Season, cultists 50%.",
-        "The event ends with Season 1 on 7 December at 15:00 MSK. Season 2 starts later in December.",
-        "PvP and PvE spawn chances are unchanged.",
-      ],
-      id: "season-finale-event",
-      linkLabel: "BSG post",
-      linkUrl: "https://t.me/escapefromtarkovEN/7033",
-      modes: ["Season"],
-      statusLine: "Live until 7 December.",
-      summary:
-        "The Season 1 finale event is live: every boss spawns 100% and cultists 50% until the season ends.",
-      title: "Season finale event",
-    },
-  ],
+  events: [],
   title: "Recent updates",
 };

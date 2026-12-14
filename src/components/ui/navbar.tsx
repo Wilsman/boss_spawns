@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DEFAULT_GAME_MODE, SEASON_ACTIVE, SEASON_INACTIVE_LABEL } from "@/config/season";
 
 interface NavItem {
   name: string;
@@ -23,9 +24,9 @@ export function NavBar({ items, className }: NavBarProps) {
   const modeParam = useMemo(() => {
     const path = location.pathname.toLowerCase().replace(/^\/+/, "");
     if (path === "pvp") return "regular";
-    if (path === "season") return "pvp-season";
+    if (path === "season") return DEFAULT_GAME_MODE;
     if (path === "pve" || path === "compare" || path === "changes") return path;
-    return searchParams.get("mode")?.toLowerCase() || "pvp-season";
+    return searchParams.get("mode")?.toLowerCase() || DEFAULT_GAME_MODE;
   }, [location.pathname, searchParams]);
 
   return (
@@ -41,6 +42,23 @@ export function NavBar({ items, className }: NavBarProps) {
               ? "pvp-season"
               : item.url.replace(/^\//, "");
           const isActive = itemMode === modeParam;
+
+          if (itemMode === "pvp-season" && !SEASON_ACTIVE) {
+            return (
+              <span
+                key={item.name}
+                role="link"
+                aria-disabled="true"
+                title={SEASON_INACTIVE_LABEL}
+                className="cursor-not-allowed rounded-md px-3 py-2 text-sm font-semibold text-gray-500 opacity-50 sm:px-5"
+              >
+                <span className="flex items-center gap-2">
+                  <Icon size={18} strokeWidth={2.5} />
+                  {item.name}
+                </span>
+              </span>
+            );
+          }
 
           // Preserve existing filters when switching modes
           const nextParams = new URLSearchParams(searchParams);
