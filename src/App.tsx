@@ -19,6 +19,7 @@ import { exportChanges, getStoredChanges } from "@/lib/changes";
 import { VersionLabel } from "@/components/VersionLabel";
 import { Toaster } from "@/components/ui/toaster";
 import { PatchToast } from "@/components/patch-toast";
+import { SeasonDataNotice } from "@/components/SeasonDataNotice";
 import type { DataMode, GameMode, MobCatalog, GoonReport } from "@/types";
 import { BossEventConfig } from "@/types/bossEvents";
 import bossEvents from "@/config/bossEvents";
@@ -803,6 +804,10 @@ function MainApp() {
               </div>
             </div>
           ) : (
+            <>
+            {SEASON_ACTIVE && (mode === "pvp-season" || mode === "compare") && (
+              <SeasonDataNotice data={seasonData} />
+            )}
             <SpawnResults
               data={
                 mode === "compare"
@@ -833,6 +838,7 @@ function MainApp() {
                 search: searchQuery,
               }}
             />
+            </>
           )}
           </DataWorkspace>
           )}
