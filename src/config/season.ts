@@ -1,9 +1,8 @@
 import type { GameMode } from "@/types";
 
-// Season 1 ended 7 December 2026. Set to true when Season 2 starts: that brings
-// back the Season tab, /season, the default landing mode, the Compare column
-// and the Goons reports tile.
-export const SEASON_ACTIVE: boolean = false;
+// Set to false between seasons: that greys out the Season tab, Compare column
+// and Goons reports tile, sends /season to /pvp and lands on PvP by default.
+export const SEASON_ACTIVE: boolean = true;
 
 export const SEASON_INACTIVE_LABEL = "Season 1 has ended. Returns with Season 2.";
 
